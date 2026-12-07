@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Neon Kick — a complete 5-a-side street soccer game that plays offline in a desktop browser. Ember Foxes vs Azure Sharks, two minutes, most goals wins.">
+<title>Neon Kick — Street Soccer</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0a0f1e;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #pitch {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    touch-action: none;
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+<canvas id="pitch" aria-label="Neon Kick street soccer pitch"></canvas>
+<noscript><p style="color:#fff;text-align:center">Neon Kick needs JavaScript to play.</p></noscript>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/ball.js"></script>
+<script src="src/players.js"></script>
+<script src="src/pitch.js"></script>
+<script src="src/match.js"></script>
+<script src="src/render.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
