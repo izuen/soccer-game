@@ -4,7 +4,7 @@
 // kit's vendor/makefun-game.ts. Outside the grader, MAKEFUN_OUTPUT_DIR
 // stands in for /output. Node 22, standard library only.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -24,8 +24,12 @@ if (!existsSync(shotsDir)) {
 
 // Start from an empty output directory so a stale file can never leak
 // into the entry (the grader runs this program twice and compares bytes).
-rmSync(outputDir, { recursive: true, force: true });
+// The output directory itself is the grader's mount point: clear only the
+// entries inside it, never remove, rename or chmod the directory itself.
 mkdirSync(outputDir, { recursive: true });
+for (const entry of readdirSync(outputDir)) {
+  rmSync(join(outputDir, entry), { recursive: true, force: true });
+}
 
 cpSync(gameDir, join(outputDir, 'game'), { recursive: true });
 cpSync(shotsDir, join(outputDir, 'screenshots'), { recursive: true });
