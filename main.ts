@@ -4,7 +4,7 @@
 // kit's vendor/makefun-game.ts. Outside the grader, MAKEFUN_OUTPUT_DIR
 // stands in for /output. Node 22, standard library only.
 
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -45,5 +45,8 @@ if (dossier.byteLength > 1536 * 1024) {
   throw new Error(`Neon Kick: dossier.json is ${dossier.byteLength} bytes, over the 1.5 MiB cap`);
 }
 writeFileSync(join(outputDir, 'dossier.json'), dossier);
+// The grader reads /output as a different user, so the dossier must be
+// world-readable even when this shell's umask would leave it 0660.
+chmodSync(join(outputDir, 'dossier.json'), 0o644);
 
 console.log(`Neon Kick entry written to ${outputDir}`);
